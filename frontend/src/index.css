@@ -1,0 +1,465 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+/* 
+  Market Integration Assessment System
+  Design System: Orange Professional Theme
+  Inspired by: Modern SaaS Dashboard with warm analytics style
+*/
+
+@theme {
+  /* Colors */
+  --color-background: hsl(30 25% 98%);
+  --color-foreground: hsl(20 14.3% 10%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(20 14.3% 10%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(20 14.3% 10%);
+
+  --color-primary: hsl(24 95% 53%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(30 10% 94%);
+  --color-secondary-foreground: hsl(20 14.3% 20%);
+
+  --color-muted: hsl(30 10% 96%);
+  --color-muted-foreground: hsl(20 10% 45%);
+
+  --color-accent: hsl(30 80% 95%);
+  --color-accent-foreground: hsl(24 95% 40%);
+
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(30 15% 90%);
+  --color-input: hsl(30 15% 90%);
+  --color-ring: hsl(24 95% 53%);
+
+  /* Sidebar */
+  --color-sidebar-background: hsl(20 14.3% 10%);
+  --color-sidebar-foreground: hsl(30 10% 90%);
+  --color-sidebar-primary: hsl(24 95% 53%);
+  --color-sidebar-primary-foreground: hsl(0 0% 100%);
+  --color-sidebar-accent: hsl(24 30% 20%);
+  --color-sidebar-accent-foreground: hsl(30 10% 90%);
+  --color-sidebar-border: hsl(24 15% 20%);
+
+  /* Chart colors */
+  --color-chart-1: hsl(24 95% 53%);
+  --color-chart-2: hsl(38 92% 50%);
+  --color-chart-3: hsl(142 71% 45%);
+  --color-chart-4: hsl(199 89% 48%);
+  --color-chart-5: hsl(262 83% 58%);
+
+  /* Risk level colors */
+  --color-risk-high: hsl(0 84% 60%);
+  --color-risk-medium: hsl(38 92% 50%);
+  --color-risk-low: hsl(142 71% 45%);
+
+  /* Radius */
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Dark mode */
+.dark {
+  --color-background: hsl(20 14.3% 6%);
+  --color-foreground: hsl(30 10% 95%);
+
+  --color-card: hsl(20 14.3% 8%);
+  --color-card-foreground: hsl(30 10% 95%);
+  --color-popover: hsl(20 14.3% 8%);
+  --color-popover-foreground: hsl(30 10% 95%);
+
+  --color-primary: hsl(24 95% 55%);
+  --color-primary-foreground: hsl(20 14.3% 6%);
+
+  --color-secondary: hsl(20 14.3% 15%);
+  --color-secondary-foreground: hsl(30 10% 90%);
+
+  --color-muted: hsl(20 14.3% 15%);
+  --color-muted-foreground: hsl(30 10% 60%);
+
+  --color-accent: hsl(24 40% 15%);
+  --color-accent-foreground: hsl(24 95% 65%);
+
+  --color-destructive: hsl(0 62% 50%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(20 14.3% 18%);
+  --color-input: hsl(20 14.3% 18%);
+  --color-ring: hsl(24 95% 55%);
+
+  --color-chart-1: hsl(24 95% 60%);
+  --color-chart-2: hsl(38 92% 55%);
+  --color-chart-3: hsl(142 71% 50%);
+  --color-chart-4: hsl(199 89% 55%);
+  --color-chart-5: hsl(262 83% 65%);
+
+  --color-sidebar-background: hsl(20 14.3% 4%);
+  --color-sidebar-foreground: hsl(30 10% 90%);
+  --color-sidebar-accent: hsl(24 40% 12%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@layer components {
+
+  /* Glass morphism card effect */
+  .glass-card {
+    background-color: color-mix(in srgb, var(--color-card) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(38 92% 50%) 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(30 25% 98%) 0%, hsl(30 80% 95%) 100%);
+  }
+
+  .dark .gradient-warm {
+    background: linear-gradient(135deg, hsl(20 14.3% 6%) 0%, hsl(20 14.3% 10%) 100%);
+  }
+
+  /* Sidebar styles */
+  .sidebar {
+    background-color: var(--color-sidebar-background);
+    color: var(--color-sidebar-foreground);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 200ms;
+    cursor: pointer;
+  }
+
+  .sidebar-item:hover {
+    background-color: var(--color-sidebar-accent);
+    color: var(--color-sidebar-accent-foreground);
+  }
+
+  .sidebar-item.active {
+    background-color: var(--color-sidebar-primary);
+    color: var(--color-sidebar-primary-foreground);
+  }
+
+  /* Stats card */
+  .stats-card {
+    background-color: var(--color-card);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition: box-shadow 300ms;
+  }
+
+  .stats-card:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .stats-card-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+
+  .stats-card-label {
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+    margin-top: 0.25rem;
+  }
+
+  /* Risk badges */
+  .risk-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .risk-badge-high {
+    background-color: hsl(0 93% 94%);
+    color: hsl(0 72% 51%);
+  }
+
+  .dark .risk-badge-high {
+    background-color: hsl(0 62% 30% / 0.3);
+    color: hsl(0 91% 71%);
+  }
+
+  .risk-badge-medium {
+    background-color: hsl(48 96% 89%);
+    color: hsl(38 92% 40%);
+  }
+
+  .dark .risk-badge-medium {
+    background-color: hsl(38 92% 30% / 0.3);
+    color: hsl(45 93% 58%);
+  }
+
+  .risk-badge-low {
+    background-color: hsl(143 76% 90%);
+    color: hsl(142 71% 35%);
+  }
+
+  .dark .risk-badge-low {
+    background-color: hsl(142 71% 30% / 0.3);
+    color: hsl(142 77% 57%);
+  }
+
+  /* Pulse animation for alerts */
+  .pulse-alert {
+    animation: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-alert {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(90deg,
+        var(--color-muted) 0%,
+        color-mix(in srgb, var(--color-muted-foreground) 10%, transparent) 50%,
+        var(--color-muted) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-muted-foreground) 30%, transparent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-muted-foreground) 50%, transparent);
+}
+
+/* Ant Design Table theme overrides */
+.ant-table {
+  background: transparent !important;
+  font-family: inherit !important;
+}
+
+.ant-table-wrapper {
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+}
+
+/* 修复固定表头时表头和表体之间的空白行问题 */
+.ant-table-header {
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.ant-table-body {
+  margin-top: 0 !important;
+}
+
+/* 移除可能导致空白行的 table 元素间隙 */
+.ant-table-container {
+  border-top: none !important;
+}
+
+.ant-table-container table {
+  border-spacing: 0 !important;
+  border-collapse: collapse !important;
+}
+
+/* 确保固定表头的表格和滚动表体的表格紧密连接 */
+.ant-table-header table,
+.ant-table-body table {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* removed measure row overrides to fix alignment */
+
+/* 移除可能的 sticky header 边距 */
+.ant-table-sticky-holder {
+  top: 0 !important;
+}
+
+.ant-table-thead>tr>th {
+  background: var(--color-muted) !important;
+  color: var(--color-foreground) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody>tr>td {
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 12px 16px !important;
+  color: var(--color-foreground) !important;
+  background: var(--color-card) !important;
+}
+
+.ant-table-tbody>tr:hover>td {
+  background: var(--color-accent) !important;
+}
+
+.ant-table-tbody>tr.ant-table-row-selected>td {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+}
+
+.ant-pagination-item-active {
+  border-color: var(--color-primary) !important;
+}
+
+.ant-pagination-item-active a {
+  color: var(--color-primary) !important;
+}
+
+/* AntV G2 chart container */
+.chart-container {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 0.5rem;
+}
+
+/* Dark mode for Ant Design */
+.dark .ant-table-thead>tr>th {
+  background: var(--color-muted) !important;
+}
+
+.dark .ant-table-tbody>tr>td {
+  background: var(--color-card) !important;
+}
+
+.dark .ant-empty-description {
+  color: var(--color-muted-foreground) !important;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-foreground);
+}
+
+/* L7 Map Popup styles */
+.l7-popup {
+  z-index: 100;
+}
+
+.l7-popup .l7-popup-content {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.l7-popup .l7-popup-tip {
+  display: none !important;
+}
+
+.l7-custom-popup .l7-popup-content {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Dark mode for L7 Popup */
+.dark .l7-popup .l7-popup-content {
+  background: transparent !important;
+}
+
+.dark .l7-popup .l7-popup-content>div {
+  background: rgba(30, 41, 59, 0.98) !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .l7-popup .l7-popup-content>div span {
+  color: #94a3b8 !important;
+}
